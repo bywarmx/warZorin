@@ -129,6 +129,17 @@ Por defecto, el script de instalación configura explícitamente los rangos de e
 
 ---
 
+## ☁️ Coexistencia con Cloudflare Tunnel (cloudflared)
+
+Este esquema de red es totalmente compatible con la ejecución de **Cloudflare Tunnel (`cloudflared`)** simultáneamente en el mismo servidor:
+
+1. **Tráfico Saliente (WARP):** WARP intercepta y protege todas las conexiones iniciadas por el servidor hacia internet de forma habitual.
+2. **Túnel de Cloudflared (Conexión Establecida):** El daemon `cloudflared` funciona estableciendo conexiones salientes persistentes hacia los servidores de Cloudflare. Estas conexiones se establecen exitosamente sobre la interfaz de WARP (`warp0`) o se omiten internamente por su compatibilidad nativa. Al ser de origen saliente, las respuestas de tráfico del túnel no sufren problemas de enrutamiento asimétrico y viajan con normalidad.
+3. **Tráfico de Clientes a Servicios Locales:** Cuando un cliente externo accede a través del túnel (p. ej., apuntando a un subdominio gestionado por Cloudflare), `cloudflared` recibe las peticiones y las entrega localmente a los servicios del servidor (p. ej., a `localhost` o `127.0.0.1`). Al ser tráfico de loopback, WARP no interviene.
+4. **Acceso Opcional por IP Directa (PBR):** Si el cliente opta por conectarse directamente a la IP pública física del servidor (p. ej., para SSH o servicios no enrutados por el túnel), las reglas de Policy-Based Routing (Tabla 200) garantizan que el servidor responda utilizando la interfaz física de origen, permitiendo la coexistencia limpia de los tres métodos de acceso.
+
+---
+
 ## 🗑️ Desinstalación y Limpieza Completa
 
 Si deseas retirar WARP y revertir todas las modificaciones de red aplicadas, ejecuta el desinstalador:
