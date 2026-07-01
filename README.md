@@ -28,18 +28,56 @@ Este script implementa **Policy-Based Routing (Enrutamiento Basado en Políticas
 
 ## 🚀 Instalación y Configuración
 
-Para evitar desconexiones accidentales durante el reinicio de las interfaces de red, se recomienda ejecutar el script principal utilizando `nohup` en segundo plano:
+Puedes descargar e instalar los scripts utilizando cualquiera de los siguientes métodos:
 
+### Opción 1: Usando Git (Clonar repositorio completo)
 ```bash
-# 1. Asignar permisos de ejecución al script
+# 1. Clonar el repositorio y acceder a la carpeta
+git clone https://github.com/bywarmx/warZorin.git
+cd warZorin
+
+# 2. Asignar permisos de ejecución al script
 chmod +x setup_warp_server.sh
 
-# 2. Ejecutar la instalación en segundo plano como root/sudo
+# 3. Ejecutar la instalación en segundo plano como root/sudo
 sudo nohup ./setup_warp_server.sh > warp_setup.log 2>&1 &
 
-# 3. Monitorear el progreso en tiempo real
+# 4. Monitorear el progreso en tiempo real
 tail -f warp_setup.log
 ```
+
+### Opción 2: Usando curl (Descarga directa de scripts)
+```bash
+# 1. Descargar los scripts
+curl -O https://raw.githubusercontent.com/bywarmx/warZorin/main/setup_warp_server.sh
+curl -O https://raw.githubusercontent.com/bywarmx/warZorin/main/uninstall_warp_server.sh
+
+# 2. Asignar permisos de ejecución
+chmod +x setup_warp_server.sh
+
+# 3. Ejecutar la instalación en segundo plano como root/sudo
+sudo nohup ./setup_warp_server.sh > warp_setup.log 2>&1 &
+
+# 4. Monitorear el progreso en tiempo real
+tail -f warp_setup.log
+```
+
+### Opción 3: Usando wget (Descarga directa de scripts)
+```bash
+# 1. Descargar los scripts
+wget https://raw.githubusercontent.com/bywarmx/warZorin/main/setup_warp_server.sh
+wget https://raw.githubusercontent.com/bywarmx/warZorin/main/uninstall_warp_server.sh
+
+# 2. Asignar permisos de ejecución
+chmod +x setup_warp_server.sh
+
+# 3. Ejecutar la instalación en segundo plano como root/sudo
+sudo nohup ./setup_warp_server.sh > warp_setup.log 2>&1 &
+
+# 4. Monitorear el progreso en tiempo real
+tail -f warp_setup.log
+```
+
 > [!NOTE]
 > Una vez que el archivo de log muestre `=== Configuración Completada Exitosamente ===`, puedes presionar `Ctrl + C` para salir del monitoreo.
 
